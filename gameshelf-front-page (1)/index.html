@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gameshelf</title>
+  <meta name="description" content="Every game from every platform in one place. Search, filter, favorite, and watch live gameplay.">
+  <link rel="preconnect" href="https://media.rawg.io">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Gameshelf</span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search 900,000+ games" autocomplete="off" aria-label="Search games">
+    </form>
+    <nav class="nav">
+      <a href="#browse">Browse</a>
+      <button class="nav-lib" id="libButton" type="button">My Library <span id="libCount" class="pill">0</span></button>
+      <button class="btn btn-ghost" id="signInButton" type="button">Sign in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-label="Featured game">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-body">
+        <p class="eyebrow">Trending this year</p>
+        <h1 id="heroTitle">&nbsp;</h1>
+        <p class="hero-meta" id="heroMeta"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroDetails" type="button">View details</button>
+          <button class="btn btn-ghost" id="heroAdd" type="button">Add to library</button>
+        </div>
+      </div>
+      <div class="hero-picks" id="heroPicks" aria-label="More featured games"></div>
+    </section>
+
+    <section class="genres-bar" aria-label="Filters">
+      <div class="chips" id="platChips" aria-label="Filter by platform"></div>
+      <div class="filter-row">
+        <div class="chips" id="chips" aria-label="Filter by genre"></div>
+        <label class="sort"><span>Sort</span>
+          <select id="sortSelect">
+            <option value="">Most popular</option>
+            <option value="name">Name A to Z</option>
+            <option value="-released">Newest</option>
+            <option value="released">Oldest</option>
+            <option value="-rating">User rating</option>
+            <option value="-metacritic">Metacritic</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="section-head">
+        <h2 id="resultsTitle">Results</h2>
+        <button class="link" id="clearResults" type="button">Back to home</button>
+      </div>
+      <div class="grid" id="resultsGrid"></div>
+      <p class="empty" id="resultsEmpty" hidden>No games found. Try a different name.</p>
+    </section>
+
+    <div id="home">
+      <section class="row" data-list="trending">
+        <div class="section-head"><h2>Trending</h2></div>
+        <div class="rail"></div>
+      </section>
+      <section class="row" data-list="newReleases">
+        <div class="section-head"><h2>New releases</h2></div>
+        <div class="rail"></div>
+      </section>
+      <section class="row" data-list="topRated">
+        <div class="section-head"><h2>All-time top rated</h2></div>
+        <div class="rail"></div>
+      </section>
+      <section class="row" data-list="upcoming">
+        <div class="section-head"><h2>Coming soon</h2></div>
+        <div class="rail"></div>
+      </section>
+
+      <section class="browse" id="browse">
+        <div class="section-head"><h2>Browse by platform</h2></div>
+        <div class="plat-grid" id="platformGrid"></div>
+      </section>
+
+      <section class="browse">
+        <div class="section-head"><h2>Browse by genre</h2></div>
+        <div class="genre-grid" id="genreGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Gameshelf · CS 5337</span>
+    <span>Game data and images from <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a></span>
+  </footer>
+
+  <dialog class="modal" id="gameModal" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <dl class="facts" id="modalFacts"></dl>
+      <p class="desc" id="modalDesc"></p>
+      <div class="twitch" id="modalTwitch"></div>
+      <div class="add-row">
+        <label for="modalGenre">Add to</label>
+        <select id="modalGenre"></select>
+        <button class="btn btn-primary" id="modalAdd" type="button">Add to library</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-narrow" id="libModal" aria-labelledby="libTitle">
+    <button class="modal-close" data-close type="button" aria-label="Close">×</button>
+    <div class="modal-body">
+      <h2 id="libTitle">My Library</h2>
+      <div id="libBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
