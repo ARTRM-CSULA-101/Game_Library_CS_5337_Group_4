@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gameshelf</title>
+    <meta name="description" content="Every game from every platform in one place. Search, filter, favorite, and watch live gameplay.">
+    <link rel="preconnect" href="https://media.rawg.io">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Gameshelf</span>
+        </a>
+        <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search 900,000+ games" autocomplete="off" aria-label="Search games">
+        </form>
+        <nav class="nav">
+        <a href="#browse">Browse</a>
+        <button class="nav-lib" id="libButton" type="button">My Library <span id="libCount" class="pill">0</span></button>
+        <button class="btn btn-ghost" id="signInButton" type="button">Sign in</button>
+        </nav>
+    </header>
+    <main>
+        <section class="login">
+            <h1>Sign Up</h1>
+            <form id="signup-form">
+                <label class="input-label" for="email">Email</label>
+                <input class="credentials" name="email" type="email" required id="new-email"/>
+
+                <label class="input-label" for="password">Password</label>
+                <input class="credentials" name="password" required type="password" id="new-password"/>
+
+                <label class="input-label" for="password">Confirm Password</label>
+                <input class="credentials" name="password" required type="password" id="confirm-password"/>
+
+                <button class="signup-button" type="submit" id="signup-btn">Sign Up</button>
+            </form>
+        </section>
+
+        <section id="account" hidden>
+            <p id="user-info"></p>
+            <button id="logout-button" type="button">Log out</button>
+        </section>
+
+        <p id="signup-message" role="status"></p>
+
+        <p class="status-report">Already have an account? <a href="./login.html">Log in</a></p>
+    </main>
+
+    <script src="auth.js" type="module"></script>
+</body>
+</html>

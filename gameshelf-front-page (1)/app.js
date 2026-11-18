@@ -449,7 +449,7 @@ function wire() {
   $("heroDetails").addEventListener("click", () => heroGame && openGame(heroGame.id));
   $("heroAdd").addEventListener("click", () => heroGame && addToLibrary(heroGame));
   $("libButton").addEventListener("click", openLibrary);
-  $("signInButton").addEventListener("click", () => toast("Accounts hook up to the backend next"));
+  $("signInButton").addEventListener("click", () => window.location.href='login.html');
   $("clearResults").addEventListener("click", showHome);
   $("sortSelect").addEventListener("change", (e) => { activeSort = e.target.value; runQuery(); });
 

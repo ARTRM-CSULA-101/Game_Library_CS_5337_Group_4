@@ -191,6 +191,43 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.input-label, .login-button {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.credentials {
+  width: 100%;
+  padding: 0.25rem 0.25rem;
+}
+
+.login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding-top: 16px;
+}
+
+.login h1 {
+  position: absolute;
+  z-index: 10;
+  top: 20%;
+  left: 32%;
+}
+
+.login form {
+  width: 100%;
+  max-width: 600px;
+}
+
+.status-report, .logout-field {
+  text-align: center;
+}
+
+
 @media (max-width: 860px) {
   .hero-picks { display: none; }
   .nav a { display: none; }
