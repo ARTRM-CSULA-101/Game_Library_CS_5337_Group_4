@@ -1,3 +1,5 @@
+import { updateFavorites } from "./user_activity.js";
+
 const RAWG = "https://api.rawg.io/api";
 const KEY = (window.RAWG_API_KEY || "").trim();
 const LIVE = KEY.length > 0;
@@ -186,19 +188,21 @@ const library = {
     localStorage.setItem(LIB_KEY, JSON.stringify(data));
     renderLibCount();
   },
-  add(genre, g) {
+  async add(genre, g) {
     const data = this.read();
     data[genre] ??= [];
     if (data[genre].some((x) => x.id === g.id)) return false;
     data[genre].push({ id: g.id, name: g.name, image: g.background_image });
     this.write(data);
+    await updateFavorites(data)
     return true;
   },
-  remove(genre, id) {
+  async remove(genre, id) {
     const data = this.read();
     data[genre] = (data[genre] || []).filter((x) => x.id !== id);
     if (!data[genre].length) delete data[genre];
     this.write(data);
+    await updateFavorites(data)
   },
   dropGenre(genre) {
     const data = this.read();
@@ -215,9 +219,9 @@ function renderLibCount() {
 let allGenres = [];
 const genreName = (slug) => allGenres.find((x) => x.slug === slug)?.name ?? slug;
 
-function addToLibrary(g, genre) {
+async function addToLibrary(g, genre) {
   const slug = genre || g.genres?.[0]?.slug || "other";
-  const added = library.add(slug, g);
+  const added = await library.add(slug, g);
   toast(added ? `Added to ${genreName(slug)}` : `Already in ${genreName(slug)}`);
 }
 
@@ -448,6 +452,7 @@ function wire() {
   $("modalClose").addEventListener("click", () => $("gameModal").close());
   $("heroDetails").addEventListener("click", () => heroGame && openGame(heroGame.id));
   $("heroAdd").addEventListener("click", () => heroGame && addToLibrary(heroGame));
+  $("favButton").addEventListener("click", () => window.location.href='favorites.html')
   $("libButton").addEventListener("click", openLibrary);
   $("signInButton").addEventListener("click", () => window.location.href='login.html');
   $("clearResults").addEventListener("click", showHome);
@@ -482,3 +487,5 @@ async function init() {
 }
 
 init();
+
+export {esc, crop, rawg, api}

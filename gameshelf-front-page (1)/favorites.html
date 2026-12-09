@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Gameshelf</title>
+        <meta name="description" content="Every game from every platform in one place. Search, filter, favorite, and watch live gameplay.">
+        <link rel="preconnect" href="https://media.rawg.io">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="topbar">
+            <a class="brand" href="./">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Gameshelf</span>
+            </a>
+            <form class="search" id="searchForm" role="search">
+            <input id="searchInput" type="search" placeholder="Search 900,000+ games" autocomplete="off" aria-label="Search games">
+            </form>
+            <nav class="nav">
+            <a href="#browse">Browse</a>
+            <button class="nav-lib" id="favButton" type="button">Favorites</button>
+            <button class="nav-lib" id="libButton" type="button">My Library <span id="libCount" class="pill">0</span></button>
+            <button class="btn btn-ghost" id="signInButton" type="button">Sign in</button>
+            </nav>
+        </header>
+        <main>
+            <div id="favorites-gallery">
+                <section class="row">
+                    <div class="section-head"><h2>Favorites</h2></div>
+                    <div class="rail"></div>
+                </section>
+            </div>
+        </main>
+        <footer>
+
+        </footer>
+
+        <script src="user_activity.js" type="module"></script>
+    </body>
+</html>
